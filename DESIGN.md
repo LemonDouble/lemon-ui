@@ -168,9 +168,9 @@ LemonDouble Design System은 개인 프로젝트 전반에 일관된 브랜드 �
 | Body Large | Pretendard | 18px | 400 | 1.7 | 히어로 설명, 긴 본문 |
 | Body | Pretendard | 16px | 400 | 1.6 | 표준 본문 |
 | Body Small | Pretendard | 14px | 400 | 1.6 | 카드 설명, 테이블 내용 |
-| Interactive Text | Pretendard | 14px | 500 | 1.0 | Nav 링크, 탭, 페이지네이션, Breadcrumb 현재 항목 |
+| Interactive Text | Pretendard | 14px | 500 | 1.0 | Nav 링크, 탭, Chip, 페이지네이션, Breadcrumb 현재 항목 |
 | Label / Button | Pretendard | 14px | 600 | 1.0 | 버튼 텍스트, 강조 레이블 |
-| Tag / Badge | Pretendard | 12px | 600 | 1.0 | 태그, 배지, Chip |
+| Tag / Badge | Pretendard | 12px | 600 | 1.0 | 태그, 배지 |
 | Caption / Meta | Pretendard | 12px-13px | 400 | 1.0 | 메타데이터, 줄번호 |
 | Inline Code | JetBrains Mono | 13px | 500 | inherit | 인라인 코드 |
 | Code Block | JetBrains Mono | 14px | 400 | 1.8 | 코드 블록 |
@@ -192,11 +192,14 @@ React 프로젝트는 아래 컴포넌트를 `@lemondouble/ui`에서 가져다 �
 | Tags / Badges | `Tag` |
 | Inputs, Select, Textarea | `Input`, `Select`, `Textarea`, `Label`, `HelpText`, `FieldError` |
 | Segmented Control | `SegmentedControl` |
+| Chip | `Chip` |
 | Stepper | `Stepper` |
 | Copy Field | `CopyField`(강조형), `CopyInline`(인라인형) |
 | Callout / Alert | `Callout` |
 | Navigation | `AppNav`, `NavLink`, `NavButton`, `AccountMenu`(데스크톱), `NavAccount`(모바일) |
 | Avatar | `Avatar` |
+| Avatar Picker | `AvatarPicker` |
+| Play Button | `PlayButton`, `PlayIcon`, `PlayAvatar` |
 | Row List | `RowList`, `Row`, `RowIcon` |
 | Toggle | `Switch` |
 | Progress Bar | `Progress` |
@@ -297,6 +300,17 @@ React 프로젝트는 아래 컴포넌트를 `@lemondouble/ui`에서 가져다 �
 - Item: Pretendard 13px weight 600, padding 8px 0, radius `var(--radius-md)`, color `var(--color-fg-secondary)`. Hover: color `var(--color-fg)`
 - Selected: background `var(--color-primary-dim)`, color `var(--color-primary)`
 - Small: 목록 행, 툴바처럼 좁은 자리에 쓴다. 내용 너비만큼만 차지하고, padding 3px, gap 2px, Item 12px, padding 4px 12px, radius `var(--radius-sm)`
+
+### Chip
+- 여러 선택지를 줄바꿈하며 늘어놓고 켜고 끈다. 목록 필터, 여러 개를 고르는 폼 값, 입력칸을 채워 주는 예시에 쓴다. 2~5개 중 하나만 고르는 폼 값에는 Segmented Control을 쓴다.
+- Tag와 구분한다. Tag는 상태를 보여 주기만 하고 누를 수 없다.
+- Markup: `<button type="button" aria-pressed="true|false">`
+- Min-height 40px, padding 0 16px, radius `var(--radius-full)`, Pretendard 14px weight 500. 사이 간격 8px
+- Default: border 1px solid `var(--color-border)`, color `var(--color-fg-secondary)`. Hover: border `var(--color-border-hover)`, color `var(--color-fg)`
+- Selected: background `var(--color-primary-dim)`, border `var(--color-primary-dim-border)`, color `var(--color-primary)`
+- 결과 수(목록 필터): 골랐을 때 남는 결과 수를 이름 옆에 12px `var(--color-fg-secondary)`로 적는다. 결과가 없는 항목과 테두리만으로는 구분되지 않으므로 모양을 다르게 한다.
+  - 결과가 있으면 background `var(--color-border)`, border `var(--color-border-hover)`, color `var(--color-fg)`
+  - 결과가 0이면 테두리와 배경 없이 opacity 0.4로 두고 누를 수 없게 한다. 자리는 남겨서 고를 때마다 배치가 바뀌지 않게 한다.
 
 ### Stepper
 - 정해진 범위의 정수(일수, 횟수, 분)를 −/+ 버튼으로 조절한다.
@@ -405,6 +419,20 @@ React 프로젝트는 아래 컴포넌트를 `@lemondouble/ui`에서 가져다 �
 - Stack: margin-left -8px (첫번째 제외)
 - 사진이 없거나 불러오지 못하면 이름의 첫 글자를 background `var(--color-primary-dim)`, color `var(--color-primary)`, weight 600으로 보여 준다.
 
+### Avatar Picker
+- 프로필이나 목소리처럼 둥글게 보여 줄 이미지를 고르고 자른다.
+- 선택 칸: 72px 원, border 1px dashed `var(--color-border-hover)`, Lucide `image-plus` 20px `var(--color-fg-muted)`. Hover: border와 아이콘 `var(--color-primary)`. 고른 뒤에는 이미지를 채운다.
+- 오른쪽에 고르기 전에는 안내(12px `var(--color-fg-muted)`), 고른 뒤에는 "다시 자르기"와 "빼기"(Small Ghost, min-height 40px)를 둔다. 열 수 없는 파일이면 안내 자리에 Field Error로 알린다.
+- 파일을 고르면 바로 자르기 Modal을 연다. 끌어서 위치를, 슬라이더(1~4배)와 −/+ 버튼으로 크기를 맞춘다. 세로로 긴 그림은 얼굴이 잘리지 않게 위쪽부터 시작한다.
+- 결과는 512px 정사각형 WebP다. WebP로 내보내지 못하는 브라우저에서는 PNG가 나오므로([WebKit 226950](https://bugs.webkit.org/show_bug.cgi?id=226950)) 받는 서버에서 형식을 맞춘다.
+
+### Play Button
+- 소리를 듣고 멈춘다. 한 번에 하나만 재생하는 일과 진행 정도 계산은 앱이 맡는다.
+- 재생하는 동안 둘레에 4px 고리로 진행 정도를 그린다. 지난 부분 `var(--color-primary)`, 남은 부분 `var(--color-border)`
+- `PlayIcon`: 48px(목록 안에서는 40px) 원, background `var(--color-primary-dim)`, Lucide `play`·`pause`를 채워서 `var(--color-primary)`로 둔다. 재생 중에는 background `var(--color-surface)`
+- `PlayAvatar`: 목소리, 음악처럼 얼굴이나 표지가 있는 소리에 쓴다. 72px 원, 오른쪽 아래에 24px 재생 배지(background `var(--color-primary)`, 아이콘 `var(--color-bg)`). 이미지가 없으면 Lucide `audio-lines`를 보여 준다.
+- `aria-label`은 "아침 알림 듣기", "아침 알림 멈추기"처럼 대상과 동작을 함께 적는다. 카드 전체를 눌러 재생하면 카드를 버튼으로 만들고 그 안에 `PlayAvatar`를 넣는다.
+
 ### Status Dot
 - Size: 8px
 - Radius: 50%
@@ -484,7 +512,7 @@ React 프로젝트는 아래 컴포넌트를 `@lemondouble/ui`에서 가져다 �
 - Close button: 32px, border 1px solid `var(--color-border)`, radius `var(--radius-md)`
 - Body: padding 24px, Pretendard 14px, color `var(--color-fg-secondary)`
 - Footer: padding 16px 24px, border-top, 버튼 우측 정렬
-- 닫기: ESC, 바깥 클릭, 닫기 버튼으로 닫는다. 저장·확정 처리 중처럼 닫히면 안 되는 동안에는 셋 다 막는다(`dismissible={false}`).
+- 닫기: ESC, 바깥 클릭, 닫기 버튼으로 닫는다. 저장·확정 처리 중처럼 닫히면 안 되는 동안에는 셋 다 막는다(`dismissible={false}`). 창 안에서 다른 창을 열었으면 맨 위의 창만 닫는다.
 
 ### Confirm Dialog (Destructive)
 - 삭제처럼 되돌릴 수 없는 동작을 실행하기 직전에 한 번 더 확인한다. 그 외의 확인에는 쓰지 않는다.

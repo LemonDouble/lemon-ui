@@ -7,6 +7,7 @@ import { Button } from "./button.js";
 import { ButtonSpinner } from "./spinner.js";
 
 // 여는 버튼이 목록 행(<Link>) 안에 있을 수 있어서, body로 portal하고 클릭 전파를 막아 행 링크로 이동하지 않게 한다.
+// 창 안에서 연 창의 close·cancel도 React 트리를 따라 올라오므로, 전파를 막아 바깥 창이 함께 닫히지 않게 한다.
 // dismissible이 false이면 처리 중처럼 닫히면 안 되는 동안 ESC와 바깥 클릭을 무시한다
 export function Dialog({
   labelledBy,
@@ -31,8 +32,12 @@ export function Dialog({
     <dialog
       ref={dialogRef}
       aria-labelledby={labelledBy}
-      onClose={onClose}
+      onClose={(e) => {
+        e.stopPropagation();
+        onClose();
+      }}
       onCancel={(e) => {
+        e.stopPropagation();
         if (!dismissible) e.preventDefault();
       }}
       onClick={(e) => {
